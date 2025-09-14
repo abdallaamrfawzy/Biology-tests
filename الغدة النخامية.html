@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الغدة النخامية</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        .quiz-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .question {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .answer-option {
+            margin-bottom: 5px;
+        }
+        .answer-option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #e8f5e9;
+            display: none;
+        }
+        .results p {
+            font-weight: bold;
+        }
+        .rationale {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 5px;
+        }
+        .correct-answer {
+            color: green;
+        }
+        .incorrect-answer {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>اختبار الغدة النخامية</h1>
+    
+    <form id="quizForm">
+        
+        <div class="quiz-section">
+            <div class="question">1. ما هو الاسم الذي يطلق على الغدة النخامية نظرًا لدورها في التحكم بمعظم الغدد الصماء؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q1" value="الغدة الرئيسية" required> الغدة الرئيسية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q1" value="غدة التحكم"> غدة التحكم
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q1" value="سيدة الغدد أو المايسترو"> سيدة الغدد أو المايسترو
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q1" value="الغدة المركزية"> الغدة المركزية
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">2. من أي جزء تفرز هرمونات الجزء العصبي من الغدة النخامية؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q2" value="الفص الأمامي" required> الفص الأمامي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q2" value="الفص الأوسط"> الفص الأوسط
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q2" value="الفص الخلفي"> الفص الخلفي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q2" value="العنق العصبية"> العنق العصبية
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">3. ما هو الهرمون المسؤول عن تنظيم تقلصات عضلات الرحم أثناء الولادة؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q3" value="هرمون النمو (GH)" required> هرمون النمو (GH)
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q3" value="الأوكسيتوسين (Oxytocin)"> الأوكسيتوسين (Oxytocin)
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q3" value="هرمون البروجيسترون"> هرمون البروجيسترون
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q3" value="هرمون ADH"> هرمون ADH
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">4. أي من الحالات التالية تنتج عن زيادة إفراز هرمون النمو في مرحلة الطفولة؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q4" value="القزامة" required> القزامة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q4" value="الأكروميجالي"> الأكروميجالي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q4" value="العملقة"> العملقة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q4" value="اضطراب الأيض"> اضطراب الأيض
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">5. ما هي وظيفة هرمون البرولاكتين (Prolactin) في جسم الإنسان؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q5" value="تحفيز نمو الغدة الدرقية" required> تحفيز نمو الغدة الدرقية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q5" value="تكوين الحيوانات المنوية"> تكوين الحيوانات المنوية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q5" value="إفراز وتكوين اللبن في الغدد الثديية"> إفراز وتكوين اللبن في الغدد الثديية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q5" value="نمو العظام وزيادتها في الطول"> نمو العظام وزيادتها في الطول
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">6. ما الذي يحدث عند نقص إفراز هرمون النمو في مرحلة الطفولة؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q6" value="زيادة كبيرة في طول القامة" required> زيادة كبيرة في طول القامة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q6" value="تضخم عظام الوجه"> تضخم عظام الوجه
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q6" value="القزامة"> القزامة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q6" value="تجديد نمو الأطراف البعيدة"> تجديد نمو الأطراف البعيدة
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">7. أي من الأمراض التالية يؤدي إلى زيادة سمك الفقرات وانحناء الظهر للأمام؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q7" value="العملقة" required> العملقة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q7" value="القزامة"> القزامة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q7" value="الأكروميجالي"> الأكروميجالي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q7" value="الفشل الكلوي"> الفشل الكلوي
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">8. كيف يؤثر هرمون النمو (GH) على نسبة الجلوكوز في الدم؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q8" value="يقلل من نسبة الجلوكوز في الدم." required> يقلل من نسبة الجلوكوز في الدم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q8" value="يزيد من نسبة الجلوكوز في الدم."> يزيد من نسبة الجلوكوز في الدم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q8" value="لا يؤثر على نسبة الجلوكوز في الدم."> لا يؤثر على نسبة الجلوكوز في الدم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q8" value="يخزن الجلوكوز في الكبد."> يخزن الجلوكوز في الكبد.
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">9. ما هو الهرمون المسؤول عن رفع ضغط الدم عن طريق انقباض العضلات الملساء في الأوعية الدموية؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q9" value="هرمون ADH" required> هرمون ADH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q9" value="هرمون الأوكسيتوسين"> هرمون الأوكسيتوسين
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q9" value="هرمون النمو"> هرمون النمو
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q9" value="الهرمون القابض للأوعية الدموية (VH)"> الهرمون القابض للأوعية الدموية (VH)
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">10. ما هو دور هرمون FSH في الذكر؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q10" value="تكوين الخلايا البينية في الخصية" required> تكوين الخلايا البينية في الخصية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q10" value="تكوين الأنيبيبات المنوية وتكوين الحيوانات المنوية"> تكوين الأنيبيبات المنوية وتكوين الحيوانات المنوية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q10" value="إفراز هرمون التستوستيرون"> إفراز هرمون التستوستيرون
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q10" value="تكوين الجسم الأصفر"> تكوين الجسم الأصفر
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">11. كيف يؤثر الكحول على إفراز هرمون ADH؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q11" value="يزيد من إفرازه." required> يزيد من إفرازه.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q11" value="يقلل من إفرازه."> يقلل من إفرازه.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q11" value="لا يؤثر على إفرازه."> لا يؤثر على إفرازه.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q11" value="يزيد من نفاذية القناة الجامعة للماء."> يزيد من نفاذية القناة الجامعة للماء.
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">12. ما هو دور هرمون LH في الأنثى؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q12" value="نمو الحويصلات في المبيض." required> نمو الحويصلات في المبيض.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q12" value="تحفيز إفراز هرمون البروجيسترون."> تحفيز إفراز هرمون البروجيسترون.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q12" value="تكوين البويضات."> تكوين البويضات.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q12" value="تجديد بطانة الرحم."> تجديد بطانة الرحم.
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">13. أي من الهرمونات التالية يفرز من الجزء الغدي للغدة النخامية ويؤثر على إفراز هرمونات أخرى؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q13" value="هرمون ADH" required> هرمون ADH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q13" value="هرمون الأوكسيتوسين"> هرمون الأوكسيتوسين
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q13" value="هرمون ACTH"> هرمون ACTH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q13" value="هرمون النمو (GH)"> هرمون النمو (GH)
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <div class="question">14. ما هو الهرمون الذي يعمل على نمو وتمايز الغدة الدرقية؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q14" value="هرمون النمو (GH)" required> هرمون النمو (GH)
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q14" value="هرمون TSH"> هرمون TSH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q14" value="هرمون الأدرينالين"> هرمون الأدرينالين
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q14" value="هرمون البرولاكتين"> هرمون البرولاكتين
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">15. أي من الهرمونات المنبهة للمناسل يسبب تكوين الخلايا البينية في الخصية؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q15" value="هرمون FSH" required> هرمون FSH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q15" value="هرمون LH"> هرمون LH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q15" value="هرمون ACTH"> هرمون ACTH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q15" value="هرمون TSH"> هرمون TSH
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">16. ما هو الجزء من الغدة النخامية الذي يتكون من الفص الأمامي والفص الأوسط؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q16" value="الجزء العصبي" required> الجزء العصبي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q16" value="الجزء الغدي"> الجزء الغدي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q16" value="منطقة تحت المهاد"> منطقة تحت المهاد
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q16" value="المهاد"> المهاد
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">17. ما هي الأمراض الناتجة عن خلل في إفراز هرمون النمو حسب المرحلة العمرية؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q17" value="القزامة والعملقة" required> القزامة والعملقة
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q17" value="العملقة والأكروميجالي"> العملقة والأكروميجالي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q17" value="القزامة والأكروميجالي"> القزامة والأكروميجالي
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q17" value="العملقة، القزامة، والأكروميجالي"> العملقة، القزامة، والأكروميجالي
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">18. ما هو دور الخلايا العصبية المفرزة في منطقة تحت المهاد؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q18" value="تخزين الهرمونات فقط" required> تخزين الهرمونات فقط
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q18" value="إنتاج هرمونات الجزء العصبي من الغدة النخامية"> إنتاج هرمونات الجزء العصبي من الغدة النخامية
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q18" value="إفراز الهرمونات مباشرة في الدم"> إفراز الهرمونات مباشرة في الدم
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q18" value="إنتاج هرمونات الجزء الغدي من الغدة النخامية"> إنتاج هرمونات الجزء الغدي من الغدة النخامية
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">19. ما هي العلاقة بين إفراز هرمون ADH وتركيز البول (أسموزية البول)؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q19" value="كلما زاد إفراز ADH، زاد تركيز البول." required> كلما زاد إفراز ADH، زاد تركيز البول.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q19" value="كلما زاد إفراز ADH، قل تركيز البول."> كلما زاد إفراز ADH، قل تركيز البول.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q19" value="لا توجد علاقة مباشرة."> لا توجد علاقة مباشرة.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q19" value="كلما قل إفراز ADH، زاد تركيز البول."> كلما قل إفراز ADH، زاد تركيز البول.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">20. كيف يؤثر هرمون النمو على عظام الأطفال مقارنة بالبالغين؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q20" value="يزيد من سمك العظام فقط في كلتا المرحلتين." required> يزيد من سمك العظام فقط في كلتا المرحلتين.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q20" value="يزيد من طول العظام فقط في كلتا المرحلتين."> يزيد من طول العظام فقط في كلتا المرحلتين.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q20" value="يزيد من طول وسمك العظام في الأطفال، ويزيد من سمكها فقط في البالغين."> يزيد من طول وسمك العظام في الأطفال، ويزيد من سمكها فقط في البالغين.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q20" value="يزيد من سمك العظام في الأطفال، ويزيد من طولها وسمكها في البالغين."> يزيد من سمك العظام في الأطفال، ويزيد من طولها وسمكها في البالغين.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">21. ما هي وظيفة هرمون ADH؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q21" value="يقلل من كمية البول عن طريق إعادة امتصاص الماء من أنيبيبات النفرون." required> يقلل من كمية البول عن طريق إعادة امتصاص الماء من أنيبيبات النفرون.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q21" value="يسبب انقباض عضلات الرحم أثناء الولادة."> يسبب انقباض عضلات الرحم أثناء الولادة.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q21" value="يزيد من إفراز اللبن في الغدد الثديية."> يزيد من إفراز اللبن في الغدد الثديية.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q21" value="يتحكم في عمليات الأيض وتصنيع البروتين."> يتحكم في عمليات الأيض وتصنيع البروتين.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">22. ما هو سبب عدم قدرة عظام البالغين على الزيادة في الطول عند زيادة إفراز هرمون النمو؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q22" value="نقصان كمية الكالسيوم في العظام." required> نقصان كمية الكالسيوم في العظام.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q22" value="تصلب العضلات الملساء."> تصلب العضلات الملساء.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q22" value="التحام الطبقة الغضروفية وتَعظُّمها بفعل الهرمونات الجنسية."> التحام الطبقة الغضروفية وتَعظُّمها بفعل الهرمونات الجنسية.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q22" value="نقص إفراز هرمون الأنسولين."> نقص إفراز هرمون الأنسولين.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">23. أي من الهرمونات التالية يفرز من الغدة النخامية وله أثر مشجع في اندفاع الحليب بعد الولادة؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q23" value="هرمون البرولاكتين" required> هرمون البرولاكتين
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q23" value="هرمون الأوكسيتوسين"> هرمون الأوكسيتوسين
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q23" value="هرمون النمو (GH)"> هرمون النمو (GH)
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q23" value="هرمون FSH"> هرمون FSH
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">24. ما هو تأثير زيادة إفراز هرمون البرولاكتين في الرجل؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q24" value="زيادة نمو الغدد الثديية." required> زيادة نمو الغدد الثديية.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q24" value="العقم."> العقم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q24" value="زيادة إنتاج الحيوانات المنوية."> زيادة إنتاج الحيوانات المنوية.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q24" value="لا يوجد أي تأثير."> لا يوجد أي تأثير.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">25. ما هي العلاقة بين هرمون ADH وأسموزية الدم؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q25" value="كلما زادت أسموزية الدم، قل إفراز ADH." required> كلما زادت أسموزية الدم، قل إفراز ADH.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q25" value="كلما زادت أسموزية الدم، زاد إفراز ADH."> كلما زادت أسموزية الدم، زاد إفراز ADH.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q25" value="لا توجد علاقة بينهما."> لا توجد علاقة بينهما.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q25" value="زيادة أسموزية الدم تقلل من نفاذية القناة الجامعة للماء."> زيادة أسموزية الدم تقلل من نفاذية القناة الجامعة للماء.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">26. أي من الهرمونات التالية له دور هام في نقل الحيوانات المنوية إلى البويضة بعد العلاقة الجنسية؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q26" value="هرمون LH" required> هرمون LH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q26" value="هرمون FSH"> هرمون FSH
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q26" value="هرمون الأوكسيتوسين"> هرمون الأوكسيتوسين
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q26" value="هرمون البروجيسترون"> هرمون البروجيسترون
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">27. ما هي وظيفة هرمون ACTH؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q27" value="نمو وتمايز قشرة الغدة الكظرية وإفراز هرموناتها." required> نمو وتمايز قشرة الغدة الكظرية وإفراز هرموناتها.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q27" value="نمو وتمايز الغدة الدرقية."> نمو وتمايز الغدة الدرقية.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q27" value="إفراز اللبن في الغدد الثديية."> إفراز اللبن في الغدد الثديية.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q27" value="نمو الأنيبيبات المنوية في الخصية."> نمو الأنيبيبات المنوية في الخصية.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">28. ما هو هرمون الأوكسيتوسين، وأين يتم إفرازه؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q28" value="هرمون يفرز من الجزء الغدي، مسؤول عن إدرار اللبن." required> هرمون يفرز من الجزء الغدي، مسؤول عن إدرار اللبن.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q28" value="هرمون يفرز من الجزء العصبي، مسؤول عن انقباض الرحم."> هرمون يفرز من الجزء العصبي، مسؤول عن انقباض الرحم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q28" value="هرمون يفرز من تحت المهاد، مسؤول عن رفع ضغط الدم."> هرمون يفرز من تحت المهاد، مسؤول عن رفع ضغط الدم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q28" value="هرمون يفرز من الفص الأمامي، مسؤول عن تنظيم الدورة الشهرية."> هرمون يفرز من الفص الأمامي، مسؤول عن تنظيم الدورة الشهرية.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">29. كيف يؤثر هرمون النمو (GH) على الدهون؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q29" value="يخزن الدهون في الخلايا." required> يخزن الدهون في الخلايا.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q29" value="لا يؤثر على الدهون."> لا يؤثر على الدهون.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q29" value="يزيد من الأحماض الدهنية في الدم."> يزيد من الأحماض الدهنية في الدم.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q29" value="يستخدم الدهون في بناء البروتين."> يستخدم الدهون في بناء البروتين.
+            </div>
+        </div>
+        
+        <div class="quiz-section">
+            <div class="question">30. ما هي أسباب زيادة إفراز هرمون ADH؟</div>
+            <div class="answer-option">
+                <input type="radio" name="q30" value="شرب الكحول." required> شرب الكحول.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q30" value="انخفاض درجة الحرارة."> انخفاض درجة الحرارة.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q30" value="الصيام وارتفاع درجة الحرارة."> الصيام وارتفاع درجة الحرارة.
+            </div>
+            <div class="answer-option">
+                <input type="radio" name="q30" value="زيادة حجم الدم."> زيادة حجم الدم.
+            </div>
+        </div>
+        
+        <button type="button" class="submit-btn" onclick="checkAnswers()">إرسال الإجابات</button>
+    </form>
+    
+    <div class="results" id="results">
+        <h2>النتائج</h2>
+        <p>الدرجة النهائية: <span id="score">0</span> / 30</p>
+        <div id="feedback"></div>
+    </div>
+    
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "1. ما هو الاسم الذي يطلق على الغدة النخامية نظرًا لدورها في التحكم بمعظم الغدد الصماء؟",
+            correctAnswer: "سيدة الغدد أو المايسترو",
+            rationale: "لأنها تتحكم في جهاز الغدد الصماء وتؤثر في إفراز معظم الغدد الأخرى."
+        },
+        {
+            question: "2. من أي جزء تفرز هرمونات الجزء العصبي من الغدة النخامية؟",
+            correctAnswer: "الفص الخلفي",
+            rationale: "الفص الخلفي هو الجزء الذي يحرر الهرمونات العصبية، لكنها تصنع في منطقة تحت المهاد."
+        },
+        {
+            question: "3. ما هو الهرمون المسؤول عن تنظيم تقلصات عضلات الرحم أثناء الولادة؟",
+            correctAnswer: "الأوكسيتوسين (Oxytocin)",
+            rationale: "الأوكسيتوسين هو الهرمون المسؤول عن تنظيم وزيادة تقلصات عضلات الرحم أثناء الولادة."
+        },
+        {
+            question: "4. أي من الحالات التالية تنتج عن زيادة إفراز هرمون النمو في مرحلة الطفولة؟",
+            correctAnswer: "العملقة",
+            rationale: "العملقة تنتج عن زيادة إفراز هرمون النمو في مرحلة الطفولة وتؤدي لزيادة كبيرة في طول القامة."
+        },
+        {
+            question: "5. ما هي وظيفة هرمون البرولاكتين (Prolactin) في جسم الإنسان؟",
+            correctAnswer: "إفراز وتكوين اللبن في الغدد الثديية",
+            rationale: "هرمون البرولاكتين هو المسؤول عن إفراز وتكوين اللبن في الغدد الثديية."
+        },
+        {
+            question: "6. ما الذي يحدث عند نقص إفراز هرمون النمو في مرحلة الطفولة؟",
+            correctAnswer: "القزامة",
+            rationale: "نقص إفراز هرمون النمو في الطفولة يؤدي إلى نقص ملحوظ في الطول، وهي حالة تسمى القزامة."
+        },
+        {
+            question: "7. أي من الأمراض التالية يؤدي إلى زيادة سمك الفقرات وانحناء الظهر للأمام؟",
+            correctAnswer: "الأكروميجالي",
+            rationale: "الأكروميجالي هو مرض ينتج عن زيادة هرمون النمو في البالغين ويسبب تضخمًا في عظام الوجه والأطراف وزيادة في سمك الفقرات."
+        },
+        {
+            question: "8. كيف يؤثر هرمون النمو (GH) على نسبة الجلوكوز في الدم؟",
+            correctAnswer: "يزيد من نسبة الجلوكوز في الدم.",
+            rationale: "يعمل هرمون النمو على منع دخول الجلوكوز إلى الخلايا، مما يؤدي إلى زيادة نسبته في الدم."
+        },
+        {
+            question: "9. ما هو الهرمون المسؤول عن رفع ضغط الدم عن طريق انقباض العضلات الملساء في الأوعية الدموية؟",
+            correctAnswer: "الهرمون القابض للأوعية الدموية (VH)",
+            rationale: "هذا الهرمون يعمل على رفع ضغط الدم بانقباض العضلات الملساء في الأوعية الدموية."
+        },
+        {
+            question: "10. ما هو دور هرمون FSH في الذكر؟",
+            correctAnswer: "تكوين الأنيبيبات المنوية وتكوين الحيوانات المنوية",
+            rationale: "هرمون FSH يساعد على تكوين الأنيبيبات المنوية والحيوانات المنوية في الخصية."
+        },
+        {
+            question: "11. كيف يؤثر الكحول على إفراز هرمون ADH؟",
+            correctAnswer: "يقلل من إفرازه.",
+            rationale: "النص يذكر أن الكحول يؤدي إلى نقص إفراز هرمون ADH."
+        },
+        {
+            question: "12. ما هو دور هرمون LH في الأنثى؟",
+            correctAnswer: "تحفيز إفراز هرمون البروجيسترون.",
+            rationale: "بمجرد تكوين الجسم الأصفر بفعل هرمون LH، فإنه يفرز البروجيسترون، لكن الوظيفة المباشرة لـ LH هي تكوين الجسم الأصفر."
+        },
+        {
+            question: "13. أي من الهرمونات التالية يفرز من الجزء الغدي للغدة النخامية ويؤثر على إفراز هرمونات أخرى؟",
+            correctAnswer: "هرمون ACTH",
+            rationale: "هرمون ACTH هو هرمون منبه لقشرة الغدة الكظرية، ويفرز من الجزء الغدي للغدة النخامية."
+        },
+        {
+            question: "14. ما هو الهرمون الذي يعمل على نمو وتمايز الغدة الدرقية؟",
+            correctAnswer: "هرمون TSH",
+            rationale: "هرمون TSH هو الهرمون المنبه للغدة الدرقية ويعمل على نموها وتميزها."
+        },
+        {
+            question: "15. أي من الهرمونات المنبهة للمناسل يسبب تكوين الخلايا البينية في الخصية؟",
+            correctAnswer: "هرمون LH",
+            rationale: "هرمون LH مسؤول عن تكوين الخلايا البينية في الخصية وتنبيهها لإفراز الهرمونات الجنسية."
+        },
+        {
+            question: "16. ما هو الجزء من الغدة النخامية الذي يتكون من الفص الأمامي والفص الأوسط؟",
+            correctAnswer: "الجزء الغدي",
+            rationale: "الجزء الغدي من الغدة النخامية يتكون من الفص الأمامي والفص الأوسط."
+        },
+        {
+            question: "17. ما هي الأمراض الناتجة عن خلل في إفراز هرمون النمو حسب المرحلة العمرية؟",
+            correctAnswer: "العملقة، القزامة، والأكروميجالي",
+            rationale: "النص يذكر أن هذه الأمراض الثلاثة تنتج عن خلل في إفراز هرمون النمو حسب المرحلة العمرية: العملقة والقزامة في الأطفال، والأكروميجالي في البالغين."
+        },
+        {
+            question: "18. ما هو دور الخلايا العصبية المفرزة في منطقة تحت المهاد؟",
+            correctAnswer: "إنتاج هرمونات الجزء العصبي من الغدة النخامية",
+            rationale: "الخلايا العصبية المفرزة هي المسؤولة عن إنتاج هرمونات الجزء العصبي، ثم تنتقل لتخزن في الفص الخلفي."
+        },
+        {
+            question: "19. ما هي العلاقة بين إفراز هرمون ADH وتركيز البول (أسموزية البول)؟",
+            correctAnswer: "كلما زاد إفراز ADH، زاد تركيز البول.",
+            rationale: "زيادة هرمون ADH تزيد من إعادة امتصاص الماء، مما يجعل البول أكثر تركيزاً."
+        },
+        {
+            question: "20. كيف يؤثر هرمون النمو على عظام الأطفال مقارنة بالبالغين؟",
+            correctAnswer: "يزيد من طول وسمك العظام في الأطفال، ويزيد من سمكها فقط في البالغين.",
+            rationale: "النص يوضح أن عظام الأطفال تحتوي على الطبقة الغضروفية التي تسمح بزيادة الطول، بينما تلتحم هذه الطبقة عند البلوغ، مما يسمح بزيادة السمك فقط."
+        },
+        {
+            question: "21. ما هي وظيفة هرمون ADH؟",
+            correctAnswer: "يقلل من كمية البول عن طريق إعادة امتصاص الماء من أنيبيبات النفرون.",
+            rationale: "هذه هي الوظيفة الرئيسية لهرمون ADH، حيث يعمل على إعادة امتصاص الماء وتقليل كمية البول."
+        },
+        {
+            question: "22. ما هو سبب عدم قدرة عظام البالغين على الزيادة في الطول عند زيادة إفراز هرمون النمو؟",
+            correctAnswer: "التحام الطبقة الغضروفية وتَعظُّمها بفعل الهرمونات الجنسية.",
+            rationale: "عند البلوغ، تلتحم الطبقة الغضروفية وتتعظم، مما يمنع زيادة طول العظام ويجعلها تزداد في السمك فقط."
+        },
+        {
+            question: "23. أي من الهرمونات التالية يفرز من الغدة النخامية وله أثر مشجع في اندفاع الحليب بعد الولادة؟",
+            correctAnswer: "هرمون الأوكسيتوسين",
+            rationale: "هرمون الأوكسيتوسين له أثر مشجع في اندفاع الحليب استجابة لعملية الرضاعة."
+        },
+        {
+            question: "24. ما هو تأثير زيادة إفراز هرمون البرولاكتين في الرجل؟",
+            correctAnswer: "العقم.",
+            rationale: "النص يوضح أن زيادة إفراز هرمون البرولاكتين في الرجل تزيد من احتمالية إصابته بالعقم."
+        },
+        {
+            question: "25. ما هي العلاقة بين هرمون ADH وأسموزية الدم؟",
+            correctAnswer: "كلما زادت أسموزية الدم، زاد إفراز ADH.",
+            rationale: "النص يذكر أن ADH يزداد إفرازه في حالات زيادة أسموزية الدم مثل الصيام والتمرينات الرياضية."
+        },
+        {
+            question: "26. أي من الهرمونات التالية له دور هام في نقل الحيوانات المنوية إلى البويضة بعد العلاقة الجنسية؟",
+            correctAnswer: "هرمون الأوكسيتوسين",
+            rationale: "النص يوضح أن الأوكسيتوسين يعمل على انقباض عضلات الرحم بعد العلاقة الجنسية لجذب الحيوانات المنوية."
+        },
+        {
+            question: "27. ما هي وظيفة هرمون ACTH؟",
+            correctAnswer: "نمو وتمايز قشرة الغدة الكظرية وإفراز هرموناتها.",
+            rationale: "هرمون ACTH هو الهرمون المنبه لقشرة الغدة الكظرية، وهو مسؤول عن نموها وتمييزها ووظيفتها في إفراز هرموناتها."
+        },
+        {
+            question: "28. ما هو هرمون الأوكسيتوسين، وأين يتم إفرازه؟",
+            correctAnswer: "هرمون يفرز من الجزء العصبي، مسؤول عن انقباض الرحم.",
+            rationale: "هرمون الأوكسيتوسين يفرز من الجزء العصبي ويسبب انقباض عضلات الرحم."
+        },
+        {
+            question: "29. كيف يؤثر هرمون النمو (GH) على الدهون؟",
+            correctAnswer: "يزيد من الأحماض الدهنية في الدم.",
+            rationale: "هرمون النمو يعمل على تكسير الدهون إلى أحماض دهنية، مما يزيد من نسبتها في الدم."
+        },
+        {
+            question: "30. ما هي أسباب زيادة إفراز هرمون ADH؟",
+            correctAnswer: "الصيام وارتفاع درجة الحرارة.",
+            rationale: "النص يوضح أن الصيام وارتفاع درجة الحرارة يزيدان من إفراز هرمون ADH للحفاظ على اتزان الجسم الداخلي."
+        }
+    ];
+
+    function checkAnswers() {
+        let score = 0;
+        const feedbackDiv = document.getElementById('feedback');
+        feedbackDiv.innerHTML = '';
+        const form = document.getElementById('quizForm');
+        
+        quizData.forEach((item, index) => {
+            const questionName = 'q' + (index + 1);
+            const selectedAnswer = document.querySelector('input[name="' + questionName + '"]:checked');
+            const questionSection = document.querySelector(`.quiz-section:nth-of-type(${index + 1})`);
+            
+            const feedbackItem = document.createElement('div');
+            let resultText = '';
+            
+            if (selectedAnswer) {
+                const answerValue = selectedAnswer.value;
+                if (answerValue === item.correctAnswer) {
+                    score++;
+                    resultText = `سؤال ${index + 1}: <span class="correct-answer">إجابتك صحيحة.</span>`;
+                } else {
+                    resultText = `سؤال ${index + 1}: <span class="incorrect-answer">إجابتك خاطئة.</span>`;
+                }
+            } else {
+                resultText = `سؤال ${index + 1}: <span class="incorrect-answer">لم تجب على هذا السؤال.</span>`;
+            }
+
+            feedbackItem.innerHTML = resultText + `<br>الإجابة الصحيحة: ${item.correctAnswer}<br>التفسير: ${item.rationale}`;
+            feedbackDiv.appendChild(feedbackItem);
+        });
+
+        document.getElementById('score').textContent = score;
+        document.getElementById('results').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
